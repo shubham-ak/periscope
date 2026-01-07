@@ -1,0 +1,5 @@
+{
+  "name": "Periscope XDR Platform",
+  "description": "A comprehensive Extended Detection and Response (XDR) platform featuring real-time dashboards, threat visualization, agent management, and AI-powered investigation tools.",
+  "requestFramePermissions": []
+}
