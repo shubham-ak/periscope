@@ -1,26 +1,29 @@
-import prisma from '../prisma/client';
-
 export type Item = {
     id: number;
     name: string;
     createdAt: string;
 };
 
+// Temporary in-memory stub for items. Prisma will be re-introduced later.
+let items: Item[] = [];
+let nextId = 1;
+
 export async function findAll(): Promise<Item[]> {
-    const items = await prisma.item.findMany();
-    return items.map((i: any) => ({ id: i.id, name: i.name, createdAt: i.createdAt.toISOString() }));
+    return items.slice();
 }
 
 export async function findById(id: number): Promise<Item | null> {
-    const i = await prisma.item.findUnique({ where: { id } });
-    return i ? { id: i.id, name: i.name, createdAt: i.createdAt.toISOString() } : null;
+    const found = items.find((i) => i.id === id) || null;
+    return found;
 }
 
 export async function create(data: { name: string }): Promise<Item> {
-    const created = await prisma.item.create({ data: { name: data.name } });
-    return { id: created.id, name: created.name, createdAt: created.createdAt.toISOString() };
+    const created: Item = { id: nextId++, name: data.name, createdAt: new Date().toISOString() };
+    items.push(created);
+    return created;
 }
 
 export async function clear() {
-    await prisma.item.deleteMany();
+    items = [];
+    nextId = 1;
 }
